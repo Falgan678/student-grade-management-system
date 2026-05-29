@@ -10,7 +10,10 @@
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ---
+🌐 在线访问地址
+http://f362c90137d94da2949d592f039eac1e.ap-singapore.myide.io
 
+部署在新加坡节点，无需备案，复制链接发给任何人都可直接打开试用。
 ## 📑 目录
 
 - [项目简介](#项目简介)
