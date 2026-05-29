@@ -2,6 +2,22 @@
 
 > 一个为高中 / 大学双场景设计的全栈学生成绩管理系统，支持自定义学科与等级、Excel 批量导入导出、附件管理、可视化仪表盘、三角色权限分离、操作审计与异常追踪。
 
+## 🚀 在线试用 / Live Demo
+
+> 👉 **[点击此处打开在线演示](http://f362c90137d94da2949d592f039eac1e.ap-singapore.myide.io)**
+>
+> 部署于 CloudStudio 新加坡节点，免登录直接试用。
+
+**默认账号：**
+
+| 角色 | 用户名 | 密码 |
+|---|---|---|
+| 👑 管理员 | `admin` | `admin123` |
+| 👨‍🏫 教师 | `teacher` | `teacher123` |
+| 👨‍🎓 学生 | `stu20240001` | `student123` |
+
+> ⚠️ 演示环境数据可能被其他试用者修改/重置，请勿存放真实数据。
+
 [![Node.js](https://img.shields.io/badge/Node.js-16.20.2-339933?logo=node.js)](https://nodejs.org/)
 [![Express](https://img.shields.io/badge/Express-4.x-000000?logo=express)](https://expressjs.com/)
 [![SQLite](https://img.shields.io/badge/SQLite-3-003B57?logo=sqlite)](https://www.sqlite.org/)
@@ -16,6 +32,7 @@ http://f362c90137d94da2949d592f039eac1e.ap-singapore.myide.io
 部署在新加坡节点，无需备案，复制链接发给任何人都可直接打开试用。
 ## 📑 目录
 
+- [在线试用](#-在线试用--live-demo)
 - [项目简介](#项目简介)
 - [核心亮点](#核心亮点)
 - [技术栈](#技术栈)
