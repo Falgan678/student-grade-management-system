@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>学生成绩管理系统</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 3v18h18"/><path d="M7 12l3-3 4 4 5-5"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>学生成绩管理系统</h1>
+                    <p>全栈版 · 多角色 · 实时统计</p>
+                </div>
+            </div>
+            <nav class="header-nav">
+                <button class="nav-tab active" data-tab="dashboard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+                    仪表盘
+                </button>
+                <button class="nav-tab" data-tab="scores">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                    成绩管理
+                </button>
+                <button class="nav-tab teacher-or-admin" data-tab="students">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                    学籍管理
+                </button>
+                <button class="nav-tab admin-only" data-tab="users">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>
+                    用户管理
+                </button>
+                <button class="nav-tab admin-only" data-tab="logs">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    操作日志
+                </button>
+                <button class="nav-tab admin-only" data-tab="settings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    系统设置
+                </button>
+            </nav>
+            <div class="header-actions">
+                <button class="btn-icon" id="themeToggle" title="切换主题">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+                </button>
+                <div style="position:relative">
+                    <div class="user-info" id="userInfo">
+                        <span class="avatar avatar-male" id="userAvatar">U</span>
+                        <span class="user-info-name" id="userName">用户</span>
+                        <span class="user-info-role" id="userRole">-</span>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-dropdown-item" id="btnChangePwd">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            修改密码
+                        </div>
+                        <div class="user-dropdown-divider"></div>
+                        <div class="user-dropdown-item danger" id="btnLogout">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                            退出登录
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- ============ 仪表盘 ============ -->
+        <section class="tab-pane active" id="tab-dashboard">
+            <div class="stats-grid">
+                <div class="stat-card stat-card-primary">
+                    <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+                    <div class="stat-content"><div class="stat-label">学生总数</div><div class="stat-value" id="dashTotal">0</div></div>
+                </div>
+                <div class="stat-card stat-card-success">
+                    <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+                    <div class="stat-content"><div class="stat-label">平均得分率</div><div class="stat-value" id="dashAvg">0%</div></div>
+                </div>
+                <div class="stat-card stat-card-info">
+                    <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+                    <div class="stat-content"><div class="stat-label">最高总分</div><div class="stat-value" id="dashMax">0</div></div>
+                </div>
+                <div class="stat-card stat-card-warning">
+                    <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+                    <div class="stat-content"><div class="stat-label">成绩记录数</div><div class="stat-value" id="dashScoreCount">0</div></div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid" style="margin-top:24px">
+                <div class="chart-card span-6">
+                    <div class="chart-title">📊 各科目平均分 <span class="chart-subtitle">蓝色为实际平均，灰色为满分</span></div>
+                    <div class="chart-canvas-wrapper"><canvas id="chartSubjectAvg"></canvas></div>
+                </div>
+                <div class="chart-card span-6">
+                    <div class="chart-title">🎯 等级分布</div>
+                    <div class="chart-canvas-wrapper"><canvas id="chartLevelDist"></canvas></div>
+                </div>
+                <div class="chart-card span-8 teacher-or-admin">
+                    <div class="chart-title">📈 及格率 / 平均分趋势 <span class="chart-subtitle">按考试时间</span></div>
+                    <div class="chart-canvas-wrapper"><canvas id="chartTrend"></canvas></div>
+                </div>
+                <div class="chart-card span-4 teacher-or-admin">
+                    <div class="chart-title">🏆 班级排名 <span class="chart-subtitle">平均得分率</span></div>
+                    <div class="chart-canvas-wrapper"><canvas id="chartClassRank"></canvas></div>
+                </div>
+                <div class="chart-card span-12">
+                    <div class="chart-title">🥇 总分 TOP 10</div>
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead><tr><th style="width:60px">排名</th><th>学号</th><th>姓名</th><th>班级</th><th>总分</th><th>得分率</th><th>等级</th></tr></thead>
+                            <tbody id="topTbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ 成绩管理 ============ -->
+        <section class="tab-pane" id="tab-scores">
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <div class="search-box">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="text" id="searchInput" placeholder="搜索学号、姓名..." />
+                        <button class="search-clear" id="searchClear" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+                    </div>
+                    <select id="filterClass" class="filter-select"><option value="">全部班级</option></select>
+                    <select id="filterLevel" class="filter-select"><option value="">全部等级</option></select>
+                    <select id="sortBy" class="filter-select"><option value="total_score">按总分排序</option></select>
+                    <button class="btn btn-secondary btn-sort" id="sortDir" title="切换升降序">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="9" x2="6" y2="20"/><polyline points="2 13 6 9 10 13"/><line x1="14" y1="4" x2="21" y2="4"/></svg>
+                        <span id="sortDirText">降序</span>
+                    </button>
+                </div>
+                <div class="toolbar-right">
+                    <button class="btn btn-secondary" id="btnReset">重置</button>
+                    <button class="btn btn-secondary teacher-or-admin" id="btnTemplate">模板</button>
+                    <button class="btn btn-secondary teacher-or-admin" id="btnImport">导入</button>
+                    <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" style="display:none" />
+                    <button class="btn btn-secondary" id="btnExport">导出</button>
+                    <button class="btn btn-primary teacher-or-admin" id="btnAddScore">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        录入成绩
+                    </button>
+                </div>
+            </div>
+            <div class="table-card">
+                <div class="table-wrapper">
+                    <table class="data-table data-table-scores" id="scoresTable">
+                        <thead id="scoresThead"></thead>
+                        <tbody id="scoresTbody"></tbody>
+                    </table>
+                    <div class="state-empty" id="stateEmpty" style="display:none">
+                        <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+                        <h3>暂无成绩数据</h3>
+                    </div>
+                </div>
+                <div class="pagination" id="pagination">
+                    <div class="pagination-info">共 <span id="totalCount">0</span> 条，当前 <span id="currentPage">1</span>/<span id="totalPages">1</span> 页</div>
+                    <div class="pagination-controls">
+                        <select id="pageSize" class="page-size">
+                            <option value="10" selected>10 条/页</option>
+                            <option value="20">20 条/页</option>
+                            <option value="50">50 条/页</option>
+                        </select>
+                        <button class="page-btn" id="firstPage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/></svg></button>
+                        <button class="page-btn" id="prevPage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+                        <div class="page-numbers" id="pageNumbers"></div>
+                        <button class="page-btn" id="nextPage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+                        <button class="page-btn" id="lastPage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ 学籍管理 ============ -->
+        <section class="tab-pane teacher-or-admin" id="tab-students">
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <div class="search-box">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="text" id="stuSearchInput" placeholder="搜索学号、姓名、身份证..." />
+                    </div>
+                    <select id="stuFilterClass" class="filter-select"><option value="">全部班级</option></select>
+                </div>
+                <div class="toolbar-right">
+                    <button class="btn btn-primary" id="btnAddStudent">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        新增学籍
+                    </button>
+                </div>
+            </div>
+            <div class="table-card">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead><tr>
+                            <th>学号</th><th>姓名</th><th>性别</th><th>年龄</th>
+                            <th>班级</th><th>专业</th><th>身份证号</th>
+                            <th>联系方式</th><th>附件</th>
+                            <th class="th-actions">操作</th>
+                        </tr></thead>
+                        <tbody id="studentsTbody"></tbody>
+                    </table>
+                    <div class="state-empty" id="stuStateEmpty" style="display:none">
+                        <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+                        <h3>暂无学籍数据</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ 用户管理 ============ -->
+        <section class="tab-pane admin-only" id="tab-users">
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <div class="search-box">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="text" id="userSearchInput" placeholder="搜索用户名或真实姓名..." />
+                    </div>
+                    <select id="userFilterRole" class="filter-select">
+                        <option value="">全部角色</option>
+                        <option value="admin">管理员</option>
+                        <option value="teacher">教师</option>
+                        <option value="student">学生</option>
+                    </select>
+                </div>
+                <div class="toolbar-right">
+                    <button class="btn btn-primary" id="btnAddUser">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        新增账号
+                    </button>
+                </div>
+            </div>
+            <div class="table-card">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead><tr>
+                            <th>ID</th><th>用户名</th><th>真实姓名</th><th>角色</th>
+                            <th>关联学号</th><th>状态</th><th>最后登录</th>
+                            <th>创建时间</th><th class="th-actions">操作</th>
+                        </tr></thead>
+                        <tbody id="usersTbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ 操作日志 ============ -->
+        <section class="tab-pane admin-only" id="tab-logs">
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <div class="search-box">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="text" id="logSearchInput" placeholder="搜索用户名/操作详情..." />
+                    </div>
+                    <select id="logFilterStatus" class="filter-select">
+                        <option value="">全部状态</option>
+                        <option value="success">成功</option>
+                        <option value="failure">失败</option>
+                    </select>
+                    <select id="logFilterAction" class="filter-select">
+                        <option value="">全部操作</option>
+                    </select>
+                </div>
+                <div class="toolbar-right">
+                    <button class="btn btn-secondary" id="btnViewAnomalies">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+                        异常追踪
+                    </button>
+                </div>
+            </div>
+            <div class="table-card">
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead><tr>
+                            <th>时间</th><th>用户</th><th>角色</th>
+                            <th>操作</th><th>对象</th><th>IP</th>
+                            <th>状态</th><th>详情</th>
+                        </tr></thead>
+                        <tbody id="logsTbody"></tbody>
+                    </table>
+                </div>
+                <div class="pagination" id="logsPagination">
+                    <div class="pagination-info">共 <span id="logsTotal">0</span> 条</div>
+                    <div class="pagination-controls">
+                        <button class="page-btn" id="logsPrev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+                        <span style="padding:0 12px;font-size:13px">第 <span id="logsCurrentPage">1</span> 页</span>
+                        <button class="page-btn" id="logsNext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ 系统设置 ============ -->
+        <section class="tab-pane admin-only" id="tab-settings">
+            <div class="settings-grid">
+                <div class="settings-card">
+                    <div class="settings-header">
+                        <h3>📚 学科配置</h3>
+                    </div>
+                    <p class="settings-desc">自定义学科名称与满分</p>
+                    <div class="subjects-list" id="subjectsList"></div>
+                    <button class="btn btn-secondary btn-block" id="btnAddSubject">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        添加学科
+                    </button>
+                </div>
+                <div class="settings-card">
+                    <div class="settings-header">
+                        <h3>🎯 等级规则</h3>
+                    </div>
+                    <p class="settings-desc">基于<strong>得分率</strong>按分数区间评级</p>
+                    <div class="levels-list" id="levelsList"></div>
+                    <button class="btn btn-secondary btn-block" id="btnAddLevel">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        添加等级
+                    </button>
+                </div>
+                <div class="settings-card settings-card-wide">
+                    <div class="settings-header"><h3>💾 配置保存</h3></div>
+                    <p class="settings-desc">配置变更需点击下方按钮保存到服务器</p>
+                    <div class="data-actions">
+                        <button class="btn btn-primary" id="btnSaveConfig">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                            保存配置
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============ 弹窗 ============ -->
+    <!-- 学籍表单 -->
+    <div class="modal" id="studentModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-container modal-lg">
+            <div class="modal-header">
+                <h2 id="studentModalTitle">新增学籍</h2>
+                <button class="btn-icon modal-close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+            </div>
+            <form class="modal-body" id="studentForm">
+                <input type="hidden" id="studentId" />
+                <div class="form-section">
+                    <div class="form-section-title">基本信息</div>
+                    <div class="form-grid">
+                        <div class="form-group"><label>学号 <span class="required">*</span></label><input type="text" name="studentNo" maxlength="20" required /><span class="error-tip" data-error="studentNo"></span></div>
+                        <div class="form-group"><label>姓名 <span class="required">*</span></label><input type="text" name="name" maxlength="20" required /><span class="error-tip" data-error="name"></span></div>
+                        <div class="form-group"><label>性别 <span class="required">*</span></label>
+                            <div class="radio-group">
+                                <label class="radio-item"><input type="radio" name="gender" value="男" checked /><span>男</span></label>
+                                <label class="radio-item"><input type="radio" name="gender" value="女" /><span>女</span></label>
+                            </div>
+                        </div>
+                        <div class="form-group"><label>年龄</label><input type="number" name="age" min="5" max="100" /></div>
+                        <div class="form-group"><label>身份证号</label><input type="text" name="idCard" maxlength="18" /><span class="error-tip" data-error="idCard"></span></div>
+                        <div class="form-group"><label>联系方式</label><input type="tel" name="phone" maxlength="11" /><span class="error-tip" data-error="phone"></span></div>
+                    </div>
+                </div>
+                <div class="form-section">
+                    <div class="form-section-title">学籍信息</div>
+                    <div class="form-grid">
+                        <div class="form-group"><label>班级 <span class="required">*</span></label><input type="text" name="className" maxlength="30" required /><span class="error-tip" data-error="className"></span></div>
+                        <div class="form-group"><label>专业</label><input type="text" name="major" maxlength="30" /></div>
+                        <div class="form-group"><label>入学年份</label><input type="number" name="enrollYear" min="2000" max="2100" /></div>
+                        <div class="form-group"><label>籍贯</label><input type="text" name="hometown" maxlength="30" /></div>
+                        <div class="form-group form-group-full"><label>家庭住址</label><input type="text" name="address" maxlength="100" /></div>
+                    </div>
+                </div>
+                <div class="form-section" id="attachmentsSection">
+                    <div class="form-section-title">附件资料</div>
+                    <p class="settings-desc" style="margin-bottom:12px">支持上传文档、图片、视频（单个 ≤ 10MB）。需先保存学籍后才能上传附件。</p>
+                    <div class="upload-area" id="uploadArea" style="display:none">
+                        <input type="file" id="attachmentInput" multiple style="display:none" />
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        <p>点击或拖拽文件到此处上传</p>
+                    </div>
+                    <div class="attachments-list" id="attachmentsList"></div>
+                </div>
+            </form>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-close>取消</button>
+                <button class="btn btn-primary" id="btnStudentSubmit">
+                    <span class="btn-text">确认保存</span>
+                    <span class="btn-loading" style="display:none"><span class="spinner-sm"></span>保存中...</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 成绩弹窗 -->
+    <div class="modal" id="scoreModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-container modal-lg">
+            <div class="modal-header">
+                <h2 id="scoreModalTitle">录入成绩</h2>
+                <button class="btn-icon modal-close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+            </div>
+            <form class="modal-body" id="scoreForm">
+                <input type="hidden" id="scoreId" />
+                <input type="hidden" id="scoreVersion" />
+                <div class="form-section">
+                    <div class="form-section-title">学生信息</div>
+                    <div class="form-grid">
+                        <div class="form-group form-group-full">
+                            <label>选择学生 <span class="required">*</span></label>
+                            <div class="student-picker" id="studentPicker">
+                                <input type="hidden" name="studentNo" id="scoreStudentSelect" required />
+                                <div class="picker-control" id="pickerControl">
+                                    <svg class="picker-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                    <input type="text" id="pickerInput" class="picker-input" placeholder="输入学号、姓名、班级或身份证后6位搜索..." autocomplete="off" />
+                                    <button type="button" class="picker-clear" id="pickerClear" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+                                    <svg class="picker-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                                </div>
+                                <div class="picker-dropdown" id="pickerDropdown">
+                                    <div class="picker-hint"><span>共 <strong id="pickerTotal">0</strong> 名学生</span><span>↑↓ 选择 · Enter 确认</span></div>
+                                    <div class="picker-list" id="pickerList"></div>
+                                </div>
+                            </div>
+                            <span class="error-tip" data-error="studentNo"></span>
+                        </div>
+                        <div class="form-group"><label>考试名称 <span class="required">*</span></label><input type="text" name="examName" maxlength="30" required /><span class="error-tip" data-error="examName"></span></div>
+                        <div class="form-group"><label>考试日期</label><input type="date" name="examDate" /></div>
+                    </div>
+                </div>
+                <div class="form-section">
+                    <div class="form-section-title">各科成绩</div>
+                    <div class="form-grid form-grid-3" id="subjectInputsArea"></div>
+                    <div class="score-preview">
+                        <div class="preview-item"><span class="preview-label">已填科目</span><span class="preview-value" id="previewCount">0</span></div>
+                        <div class="preview-item"><span class="preview-label">总分</span><span class="preview-value preview-total" id="previewTotal">0</span></div>
+                        <div class="preview-item"><span class="preview-label">得分率</span><span class="preview-value" id="previewRate">0%</span></div>
+                        <div class="preview-item"><span class="preview-label">等级</span><span class="preview-value" id="previewLevel">-</span></div>
+                    </div>
+                </div>
+            </form>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-close>取消</button>
+                <button class="btn btn-primary" id="btnScoreSubmit">
+                    <span class="btn-text">确认保存</span>
+                    <span class="btn-loading" style="display:none"><span class="spinner-sm"></span>保存中...</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 用户表单 -->
+    <div class="modal" id="userModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 id="userModalTitle">新增账号</h2>
+                <button class="btn-icon modal-close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+            </div>
+            <form class="modal-body" id="userForm">
+                <input type="hidden" id="userId" />
+                <div class="form-grid">
+                    <div class="form-group form-group-full"><label>用户名 <span class="required">*</span></label><input type="text" name="username" maxlength="20" required /><span class="error-tip" data-error="username"></span></div>
+                    <div class="form-group"><label>密码 <span class="required" id="pwdRequired">*</span></label><input type="password" name="password" id="userPassword" placeholder="不填表示不修改密码" /><span class="error-tip" data-error="password"></span></div>
+                    <div class="form-group"><label>真实姓名</label><input type="text" name="realName" maxlength="20" /></div>
+                    <div class="form-group"><label>角色 <span class="required">*</span></label>
+                        <select name="role" id="userRoleSelect" required>
+                            <option value="">请选择</option>
+                            <option value="admin">管理员</option>
+                            <option value="teacher">教师</option>
+                            <option value="student">学生</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="studentNoField" style="display:none">
+                        <label>关联学号 <span class="required">*</span></label>
+                        <input type="text" name="studentNo" maxlength="20" placeholder="学生角色需关联学号" />
+                        <span class="error-tip" data-error="studentNo"></span>
+                    </div>
+                </div>
+            </form>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-close>取消</button>
+                <button class="btn btn-primary" id="btnUserSubmit">
+                    <span class="btn-text">确认保存</span>
+                    <span class="btn-loading" style="display:none"><span class="spinner-sm"></span>保存中...</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 修改密码 -->
+    <div class="modal" id="changePwdModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-container modal-sm">
+            <div class="modal-header">
+                <h2>修改密码</h2>
+                <button class="btn-icon modal-close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+            </div>
+            <form class="modal-body" id="changePwdForm">
+                <div class="form-group" style="margin-bottom:14px"><label>原密码</label><input type="password" name="oldPassword" required /></div>
+                <div class="form-group"><label>新密码（至少 6 位）</label><input type="password" name="newPassword" minlength="6" required /></div>
+            </form>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-close>取消</button>
+                <button class="btn btn-primary" id="btnChangePwdSubmit">
+                    <span class="btn-text">确认</span>
+                    <span class="btn-loading" style="display:none"><span class="spinner-sm"></span>提交中...</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 导入预览 -->
+    <div class="modal" id="importModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-container modal-lg">
+            <div class="modal-header">
+                <h2>Excel 导入预览</h2>
+                <button class="btn-icon modal-close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+            </div>
+            <div class="modal-body">
+                <div class="import-summary" id="importSummary"></div>
+                <div class="table-wrapper" style="max-height:400px;overflow:auto">
+                    <table class="data-table data-table-compact">
+                        <thead id="importThead"></thead>
+                        <tbody id="importTbody"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-close>取消</button>
+                <button class="btn btn-primary" id="btnImportConfirm">
+                    <span class="btn-text">确认导入</span>
+                    <span class="btn-loading" style="display:none"><span class="spinner-sm"></span>导入中...</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 异常追踪 -->
+    <div class="modal" id="anomaliesModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-container modal-lg">
+            <div class="modal-header">
+                <h2>🚨 异常行为追踪（最近 7 天）</h2>
+                <button class="btn-icon modal-close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+            </div>
+            <div class="modal-body" id="anomaliesBody"></div>
+        </div>
+    </div>
+
+    <!-- 附件预览 -->
+    <div class="modal" id="previewModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-container modal-lg">
+            <div class="modal-header">
+                <h2 id="previewModalTitle">附件预览</h2>
+                <button class="btn-icon modal-close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+            </div>
+            <div class="modal-body" id="previewModalBody" style="text-align:center;min-height:200px"></div>
+        </div>
+    </div>
+
+    <!-- 确认对话框 -->
+    <div class="modal modal-confirm" id="confirmModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-container modal-sm">
+            <div class="modal-body confirm-body">
+                <div class="confirm-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/></svg></div>
+                <h3 id="confirmTitle">确认</h3>
+                <p id="confirmMessage">确定要执行此操作吗？</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-close>取消</button>
+                <button class="btn btn-danger" id="btnConfirm">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全局加载 -->
+    <div class="global-loading" id="globalLoading"><div class="spinner"></div></div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+    <script src="app2.js"></script>
+    <script src="dashboard.js"></script>
+    <script src="users-logs.js"></script>
+</body>
+</html>
