@@ -26,13 +26,57 @@
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ---
-🌐 在线访问地址
-http://f362c90137d94da2949d592f039eac1e.ap-singapore.myide.io
 
-部署在新加坡节点，无需备案，复制链接发给任何人都可直接打开试用。
+## 📸 功能预览 / Screenshots
+
+### 📊 仪表盘 · 实时数据可视化
+
+> 学生总数、平均得分率、最高总分、成绩记录数四大核心指标 + 各科平均分柱图、等级分布环图、及格率/平均分趋势线图、班级排名条图、总分 TOP 10 榜单。
+
+![Dashboard](./assets/screenshots/01-dashboard.png)
+
+### 📝 成绩管理 · 多维筛选与批量导入
+
+> 按学号/姓名/班级/等级搜索，支持各科目升降序排序，整套 Excel 模板下载/导入/导出，单条录入与批量删除。
+
+![Scores](./assets/screenshots/02-scores.png)
+
+### 👥 学籍管理 · 完整学生档案
+
+> 学号、性别、年龄、班级、专业、身份证、联系方式、附件全字段管理；附件支持任意格式（≤10MB）流式下载。
+
+![Students](./assets/screenshots/03-students.png)
+
+### ➕ 新增学籍 · 结构化录入
+
+> 基本信息 / 学籍信息 / 附件资料三段式弹窗，必填字段强校验，保存后即可上传附件。
+
+![Student Create](./assets/screenshots/04-student-create.png)
+
+### 🔐 用户管理 · 三角色权限
+
+> 管理员可创建/启用停用/重置密码/删除账号，学生账号自动关联学号，教师/管理员独立账号体系。
+
+![Users](./assets/screenshots/05-users.png)
+
+### 📋 操作日志 · 全链路审计
+
+> 所有写操作、登录尝试入库；含时间、用户、角色、操作、对象、IP、状态、JSON 详情；一键"异常追踪"识别登录爆破/高频错误。
+
+![Logs](./assets/screenshots/06-logs.png)
+
+### ⚙️ 系统设置 · 学科与等级自定义
+
+> 自定义学科名称与满分（高中 9 科 / 大学专业课随意切换），按得分率配置等级区间与色号；保存后全站统计/排序/染色实时生效。
+
+![Settings](./assets/screenshots/07-settings.png)
+
+---
+
 ## 📑 目录
 
 - [在线试用](#-在线试用--live-demo)
+- [功能预览](#-功能预览--screenshots)
 - [项目简介](#项目简介)
 - [核心亮点](#核心亮点)
 - [技术栈](#技术栈)
